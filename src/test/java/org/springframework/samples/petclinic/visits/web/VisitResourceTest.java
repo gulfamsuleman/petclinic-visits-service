@@ -57,7 +57,7 @@ class VisitResourceTest {
             .andExpect(jsonPath("$.items[0].petId").value(111))
             .andExpect(jsonPath("$.items[1].petId").value(222))
             .andExpect(jsonPath("$.items[2].petId").value(222))
-            .andExpect(jsonPath("$.items[0].visitDate").value("2014-01-01"))
-            .andExpect(jsonPath("$.items[0].date").doesNotExist());
+            .andExpect(jsonPath("$.items[0].date").value("2014-01-01"))
+            .andExpect(jsonPath("$.items[0].visitDate").doesNotExist());
     }
 }

@@ -16,7 +16,6 @@
 package org.springframework.samples.petclinic.visits.model;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
 
@@ -39,7 +38,6 @@ public class Visit {
 
     @Column(name = "visit_date")
     @Temporal(TemporalType.TIMESTAMP)
-    @JsonProperty("visitDate")
     @JsonFormat(pattern = "yyyy-MM-dd")
     private Date date = new Date();
 
