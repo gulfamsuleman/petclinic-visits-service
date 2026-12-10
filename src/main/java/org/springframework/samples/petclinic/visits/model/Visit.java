@@ -46,7 +46,7 @@ public class Visit {
     private String description;
 
     @Column(name = "pet_id")
-    private int petId;
+    private long petId;
 
     public Integer getId() {
         return this.id;
@@ -60,7 +60,7 @@ public class Visit {
         return this.description;
     }
 
-    public int getPetId() {
+    public long getPetId() {
         return this.petId;
     }
 
@@ -76,7 +76,7 @@ public class Visit {
         this.description = description;
     }
 
-    public void setPetId(int petId) {
+    public void setPetId(long petId) {
         this.petId = petId;
     }
 
@@ -85,7 +85,7 @@ public class Visit {
         private Integer id;
         private Date date;
         private @Size(max = 8192) String description;
-        private int petId;
+        private long petId;
 
         private VisitBuilder() {
         }
@@ -109,7 +109,7 @@ public class Visit {
             return this;
         }
 
-        public VisitBuilder petId(int petId) {
+        public VisitBuilder petId(long petId) {
             this.petId = petId;
             return this;
         }

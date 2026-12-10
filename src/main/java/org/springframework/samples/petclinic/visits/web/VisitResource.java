@@ -57,7 +57,7 @@ class VisitResource {
     @ResponseStatus(HttpStatus.CREATED)
     public Visit create(
         @Valid @RequestBody Visit visit,
-        @PathVariable("petId") @Min(1) int petId) {
+        @PathVariable("petId") @Min(1) long petId) {
 
         visit.setPetId(petId);
         log.info("Saving visit {}", visit);
@@ -65,12 +65,12 @@ class VisitResource {
     }
 
     @GetMapping("owners/*/pets/{petId}/visits")
-    public List<Visit> read(@PathVariable("petId") @Min(1) int petId) {
+    public List<Visit> read(@PathVariable("petId") @Min(1) long petId) {
         return visitRepository.findByPetId(petId);
     }
 
     @GetMapping("pets/visits")
-    public Visits read(@RequestParam("petId") List<Integer> petIds) {
+    public Visits read(@RequestParam("petId") List<Long> petIds) {
         final List<Visit> byPetIdIn = visitRepository.findByPetIdIn(petIds);
         return new Visits(byPetIdIn);
     }
